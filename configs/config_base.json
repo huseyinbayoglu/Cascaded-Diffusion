@@ -1,0 +1,54 @@
+{
+  "data": {
+    "dataset_dir": "/content/dataset/winter_hd",
+    "image_size": 64,
+    "low_res_size": null,
+    "channels": 3,
+    "condition_noise_level": 0.0,
+    "random_crop": false,
+    "stage": "base"
+  },
+  "model": {
+    "image_size": 64,
+    "in_channels": 3,
+    "out_channels": 3,
+    "dim": 64,
+    "dim_mults": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "has_attention": [
+      false,
+      false,
+      true,
+      true
+    ],
+    "num_res_blocks": 2,
+    "norm_groups": 8
+  },
+  "diffusion": {
+    "timesteps": 1000,
+    "loss_type": "mse",
+    "objective": "pred_noise",
+    "beta_schedule": "linear",
+    "clip_min": -1.0,
+    "clip_max": 1.0,
+    "scheduled_type": "linear",
+    "device": "cuda",
+    "beta_start": 1e-4,
+    "beta_end": 0.02
+  },
+  "trainer": {
+    "log_dir": "./logs/base_model",
+    "train_batch_size": 64,
+    "train_lr": 1e-4,
+    "train_num_steps": 100000,
+    "mixed_precision": "fp16",
+    "save_and_sample_every": 2000,
+    "wandb_enabled": true,
+    "wandb_project": "Winter-Diffusion",
+    "wandb_name": "Base-64-Run1"
+  }
+}
